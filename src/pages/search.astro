@@ -73,12 +73,32 @@ const t = useTranslations(locale);
           `;
       }
 
+      // 中文界面下给 Pagefind 自带 UI 补一份中文文案
+      const isZh = /^zh/i.test(document.documentElement.lang || "");
+      const zhTranslations = isZh
+        ? {
+            placeholder: "搜索文章…",
+            clear_search: "清空",
+            load_more: "加载更多结果",
+            search_label: "搜索",
+            filters_label: "筛选",
+            zero_results: "没有找到与 [SEARCH_TERM] 相关的内容",
+            many_results: "共 [COUNT] 条结果，关键词 [SEARCH_TERM]",
+            one_result: "共 [COUNT] 条结果，关键词 [SEARCH_TERM]",
+            alt_search:
+              "没有找到 [SEARCH_TERM]，已改为展示 [DIFFERENT_TERM] 的结果",
+            search_suggestion: "改为搜索 [SEARCH_TERM]",
+            searching: "正在搜索 [SEARCH_TERM]…",
+          }
+        : undefined;
+
       // Init pagefind ui
       const search = new PagefindUI({
         element: "#pagefind-search",
         bundlePath,
         showImages: false,
         showSubResults: true,
+        translations: zhTranslations,
         processTerm: function (term: string) {
           params.set("q", term); // Update the `q` parameter in the URL
           history.replaceState(history.state, "", "?" + params.toString()); // Push the new URL without reloading

@@ -7,6 +7,12 @@ import config from "@/config";
 const locale = Astro.currentLocale ?? config.site.lang;
 const t = useTranslations(locale);
 
+/** “第 2 页” / “page 2”，跟随当前语言。 */
+const pageLabel = (value: string | number) =>
+  /^zh/i.test(locale ?? "")
+    ? `第 ${value} 页`
+    : `${t.pagination.page.toLowerCase()} ${value}`;
+
 // Strip base prefix and trailing slash, then locale prefix so segments
 // reflect the logical page path only.
 const pathWithoutBase = stripBase(Astro.url.pathname).replace(/\/+$/, "");
@@ -38,7 +44,7 @@ if (breadcrumbList[0] === "posts") {
   breadcrumbList.splice(
     0,
     2,
-    `${t.nav.posts} (${t.pagination.page.toLowerCase()} ${breadcrumbList[1] || 1})`
+    `${t.nav.posts} (${pageLabel(breadcrumbList[1] || 1)})`
   );
 }
 
@@ -51,13 +57,13 @@ if (breadcrumbList[0] === "tags" && !isNaN(Number(breadcrumbList[2]))) {
     `${decodeSegment(breadcrumbList[1])} ${
       Number(breadcrumbList[2]) === 1
         ? ""
-        : `(${t.pagination.page.toLowerCase()} ${breadcrumbList[2]})`
+        : `(${pageLabel(breadcrumbList[2])})`
     }`
   );
 }
 ---
 
-<nav class="app-layout mt-8 mb-1" aria-label="breadcrumb">
+<nav class="app-layout mt-8 mb-1" aria-label="面包屑导航">
   <ul
     class="flex flex-wrap items-center gap-x-1 font-light [&>li:not(:last-child)>a]:hover:opacity-100"
   >

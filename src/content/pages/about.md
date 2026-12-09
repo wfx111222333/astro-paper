@@ -1,37 +1,18 @@
 ---
-title: "About"
-description: "A bit about me and this blog."
+title: "关于"
+description: "关于我，以及这个博客。"
 ---
 
-AstroPaper is a minimal, accessible and SEO-friendly blog theme built with [Astro](https://astro.build/) and [Tailwind CSS](https://tailwindcss.com/).
+你好，我是 FQ，这里是我的个人博客。
 
-![Astro Paper](@/assets/images/astropaper-og.jpg)
+主要记录一些动手实践的东西：NAS 与 Docker 折腾、自建服务的部署与调优、踩坑记录，以及偶尔的生活随笔。写下来是为了下次不用重新踩一遍同样的坑。
 
-AstroPaper provides a solid foundation for blogs, or even portfolios\_ with full markdown support, built-in dark mode, and a clean layout that works out-of-the-box.
+## 关于这个站点
 
-The blog posts in this theme also serve as guides, docs or example articles\_ making AstroPaper a flexible starting point for your next content-driven site.
+- 基于 [Astro](https://astro.build/) 与 [Tailwind CSS](https://tailwindcss.com/)，主题是 [AstroPaper](https://github.com/satnaing/astro-paper)
+- 纯静态构建，部署在 Cloudflare Workers
+- 支持深色 / 浅色模式、离线搜索（Pagefind）、RSS 订阅与文章目录
 
-## Features
+## 联系我
 
-AstroPaper comes with a set of useful features that make content publishing easy and effective:
-
-- SEO-friendly
-- Fast performance
-- Light & dark mode
-- Highly customizable
-- Organizable blog posts
-- Responsive & accessible
-- Static search with [PageFind](https://pagefind.app/)
-- Automatic social image generation
-
-and so much more.
-
-## Show your support
-
-If you like [AstroPaper](https://github.com/satnaing/astro-paper), consider giving it a star ⭐️.
-
-Found a bug 🐛 or have an improvement ✨ in mind? Feel free to open an [issue](https://github.com/satnaing/astro-paper/issues), submit a [pull request](https://github.com/satnaing/astro-paper/pulls) or start a [discussion](https://github.com/satnaing/astro-paper/discussions).
-
-If you find this theme helpful, you can also [sponsor me on GitHub](https://github.com/sponsors/satnaing) or [buy me a coffee](https://buymeacoffee.com/satnaing) to show your support — every penny counts.
-
-Kyay zuu! 🙏🏼
+有问题或者想交流，可以到 [GitHub](https://github.com/wfx111222333) 找我，或者直接发邮件。
