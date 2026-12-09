@@ -1,0 +1,11 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "astro-paper",
+  "compatibility_date": "2026-12-09",
+  // 纯静态站点：直接把 Astro 构建产物 dist/ 作为静态资源发布，
+  // 不引入 @astrojs/cloudflare 适配器，避免构建期执行 `astro add`。
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
